@@ -412,3 +412,13 @@ button.the.theTin { display: flex; justify-content: flex-start; align-items: cen
   .vaoBen img { width: 100%; max-width: 480px; }
   .vao main { align-self: center; padding: 32px; }
 }
+
+/* Chat trên điện thoại, tablet: khung cao đúng bằng màn hình, chỉ tin nhắn cuộn nên không bị ô nhập che. */
+@media (max-width: 1023px) {
+  .khung:has(.hoiThoai) { display: flex; flex-direction: column; height: 100dvh; }
+  .khung > main:has(.hoiThoai) { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 8px 0; }
+  .khung .hoiThoai { flex: 1; min-height: 0; }
+  .hoiThoai .tinNhan { min-height: 120px; margin: 0; overflow-y: auto; justify-content: flex-start; }
+  .hoiThoai .tinNhan > :first-child { margin-top: auto; }
+  .hoiThoai .soanTin { position: static; }
+}

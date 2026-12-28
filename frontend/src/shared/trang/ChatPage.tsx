@@ -26,6 +26,7 @@ function Chat({ id }: { id: number }) {
   const [noiDung, datNoiDung] = useState('')
   const [dangTaiCu, datDangTaiCu] = useState(false)
   const soKhoa = useRef(0)
+  const khungTin = useRef<HTMLDivElement>(null)
 
   const daXem = () => { kenh.gui('da-xem', { maLich: id }).catch(() => {}) }
 
@@ -67,7 +68,18 @@ function Chat({ id }: { id: number }) {
 
   // Cuộn xuống khi có tin mới ở cuối; tải thêm tin cũ thì giữ nguyên chỗ đang đọc.
   const cuoi = kho?.ds.at(-1)?.id
-  useLayoutEffect(() => { window.scrollTo(0, document.documentElement.scrollHeight) }, [cuoi, cho.length, !!lich])
+  useLayoutEffect(() => {
+    // Điện thoại: chỉ vùng tin nhắn cuộn. Máy tính: cả trang cuộn.
+    const k = khungTin.current
+    if (k) k.scrollTop = k.scrollHeight
+    window.scrollTo(0, document.documentElement.scrollHeight)
+  }, [cuoi, cho.length, !!lich])
+  // Bàn phím bật lên hay xoay máy làm vùng tin thấp đi: giữ tin mới nhất trong tầm nhìn.
+  useEffect(() => {
+    const xuong = () => { const k = khungTin.current; if (k) k.scrollTop = k.scrollHeight }
+    window.addEventListener('resize', xuong)
+    return () => window.removeEventListener('resize', xuong)
+  }, [])
 
   async function guiTin(tin: DangGui) {
     datCho((c) => [...c.filter((x) => x.khoa !== tin.khoa), { khoa: tin.khoa, noiDung: tin.noiDung }])
@@ -116,7 +128,7 @@ function Chat({ id }: { id: number }) {
       {!kho && !loi && <DangTai />}
       {kho?.conCu && <p><button type="button" disabled={dangTaiCu} onClick={taiCu}>{dangTaiCu ? 'Đang tải…' : 'Tải tin cũ hơn'}</button></p>}
       {kho?.ds.length === 0 && cho.length === 0 && <Trong chu="Chưa có tin nhắn" icon="chat" />}
-      <div className="tinNhan" role="log" aria-label="Tin nhắn">
+      <div ref={khungTin} className="tinNhan" role="log" aria-label="Tin nhắn">
         {kho?.ds.map((t, i) => (
           <div key={t.id} className={t.nguoiGuiId === toi.id ? 'tin cuaToi' : 'tin'}>
             <p>{t.noiDung}</p>
