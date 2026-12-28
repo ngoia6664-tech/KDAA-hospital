@@ -1,0 +1,15 @@
+# PostgreSQL cho máy lập trình (cổng 5433 để không đụng PostgreSQL có sẵn)
+name: khamnha
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: khamnha
+      POSTGRES_PASSWORD: khamnha
+      POSTGRES_DB: khamnha
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - khamnha_db:/var/lib/postgresql/data
+volumes:
+  khamnha_db:

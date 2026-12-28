@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+backend/uploads/
+*.local
+
+dieu-phoi/
+chay-app.cmd
+CLAUDE.md
+anh-bao-cao/

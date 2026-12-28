@@ -1,0 +1,24 @@
+:root {
+  --kn-paper: #FFFAF2;
+  --kn-rail: #FAEFDF;
+  --kn-surface: #FFFCF7;
+  --kn-ink: #41283C;
+  --kn-muted: #715864;
+  --kn-primary: #A13529;
+  --kn-line: #E9DACA;
+  --kn-consult: #E4ECFD;
+  --kn-visit: #FFE5C9;
+  --kn-avatar: #FFDEC3;
+  --kn-urgent: #FCEADE;
+  --kn-urgent-text: #A63521;
+  --kn-success: #DCF6EB;
+  --kn-success-text: #126249;
+  --kn-badge: #DC393A;
+  --kn-soft: #FAECDE;
+  --kn-display: "Times New Roman", serif;
+  --kn-ui: "Segoe UI", Arial, sans-serif;
+  --kn-radius-service: 28px;
+  --kn-radius-panel: 20px;
+  --kn-radius-button: 16px;
+  --kn-focus: 3px solid var(--kn-primary);
+}
