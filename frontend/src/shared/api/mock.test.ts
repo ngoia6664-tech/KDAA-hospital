@@ -44,9 +44,9 @@ assert.equal((await mock.suaHoSo(banThan.id, banThan)).quanHe, 'BAN_THAN')
 
 await vao('0900000012')
 await nem(mock.layChiTietLich(15), 403, 'KHONG_CO_QUYEN')
-// Lịch bị từ chối (còn 3 ngày) tự hủy: luôn 50%.
-assert.deepEqual(await mock.xemTruocHuy(19), { tiLe: 0.5, soTienHoan: 75000, daThanhToan: true })
-assert.equal((await mock.huyLich(19, 'Không đổi lịch')).hoanTien?.tiLe, 0.5)
+// Lịch bị từ chối (còn 3 ngày) tự hủy: luôn hoàn 100%.
+assert.deepEqual(await mock.xemTruocHuy(19), { tiLe: 1, soTienHoan: 150000, daThanhToan: true })
+assert.equal((await mock.huyLich(19, 'Không đổi lịch')).hoanTien?.tiLe, 1)
 
 await vao('0900000002')
 assert.ok((await mock.xacNhanLich(16)).lienHeBacSi)

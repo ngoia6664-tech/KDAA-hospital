@@ -178,11 +178,11 @@ describe('Hủy và xử lý từ chối', () => {
     const kq = await Promise.all([1, 2].map(() => goi(MAI, 'POST', `/lich-hen/${id}/huy`, { lyDo: 'x' })));
     expect(kq.map((k) => k.status).sort()).toEqual([200, 409]);
   });
-  it('bác sĩ từ chối → bệnh nhân tự hủy hoàn 50%', async () => {
+  it('bác sĩ từ chối → bệnh nhân tự hủy hoàn 100%', async () => {
     const id = (await goi(MAI, 'POST', '/lich-hen', tuVan('17:00'))).body.id;
     expect((await goi(AN, 'POST', `/lich-hen/${id}/tu-choi`, { lyDo: ' ' })).status).toBe(400);
     expect((await goi(AN, 'POST', `/lich-hen/${id}/tu-choi`, { lyDo: 'Bận' })).body.trangThai).toBe('TU_CHOI');
-    expect((await goi(MAI, 'POST', `/lich-hen/${id}/huy`, { lyDo: 'Thôi' })).body.hoanTien).toMatchObject({ tiLe: 0.5, soTien: 75000 });
+    expect((await goi(MAI, 'POST', `/lich-hen/${id}/huy`, { lyDo: 'Thôi' })).body.hoanTien).toMatchObject({ tiLe: 1, soTien: 150000 });
   });
   it('quản trị đổi bác sĩ cùng chuyên khoa, hoặc hủy hoàn 100%', async () => {
     await goi(QT, 'POST', '/quan-tri/bac-si/6/duyet');

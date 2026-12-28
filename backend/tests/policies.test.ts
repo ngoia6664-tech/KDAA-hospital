@@ -57,9 +57,9 @@ describe('ChinhSachHuy', () => {
   it('QT-07: mốc 4 giờ và 1 giờ', () => {
     expect([con(4 * GIO), con(4 * GIO - MS), con(GIO), con(GIO - MS), con(-GIO)]).toEqual([1, 0.5, 0.5, 0, 0]);
   });
-  it('bác sĩ từ chối, bệnh nhân tự hủy: luôn 50%', () => {
-    expect(tinhTiLeHoan('TU_CHOI', hen, new Date(+hen - 100 * GIO))).toBe(0.5);
-    expect(tinhTiLeHoan('TU_CHOI', hen, hen)).toBe(0.5);
+  it('QT-06: bác sĩ từ chối, bệnh nhân tự hủy: luôn hoàn 100%', () => {
+    expect(tinhTiLeHoan('TU_CHOI', hen, new Date(+hen - 100 * GIO))).toBe(1);
+    expect(tinhTiLeHoan('TU_CHOI', hen, hen)).toBe(1);
   });
   it('làm tròn tiền hoàn', () => expect(tinhSoTienHoan(380001, 0.5)).toBe(190001));
 });

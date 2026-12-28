@@ -130,7 +130,7 @@ export const TomTat = ({ dong }: { dong: [string, ReactNode][] }) => (
 )
 
 export const ChinhSachHuy = () => (
-  <p><small>Hủy trước giờ hẹn từ 4 giờ hoàn 100%, từ 1 đến 4 giờ hoàn 50%, dưới 1 giờ không hoàn. Bác sĩ từ chối mà bạn tự hủy thì hoàn 50%.</small></p>
+  <p><small>Hủy trước giờ hẹn từ 4 giờ hoàn 100%, từ 1 đến 4 giờ hoàn 50%, dưới 1 giờ không hoàn. Bác sĩ từ chối mà bạn tự hủy thì hoàn 100%.</small></p>
 )
 
 /** Bước xác nhận: hỏi máy chủ giá (và kiểm tra lại khung giờ) rồi hiện tóm tắt. */

@@ -285,11 +285,11 @@ function thaoTac(id: number, vaiTro: K.VaiTro, viec: (db: Kho, l: LichGia) => vo
   })
 }
 
-/** QT-07: tỉ lệ hoàn theo thời gian còn lại; lịch bị bác sĩ từ chối thì luôn 50% (API.md). */
+/** QT-07: tỉ lệ hoàn theo thời gian còn lại; lịch bị bác sĩ từ chối thì luôn 100% (API.md). */
 function mucHoan(l: LichGia): K.XemTruocHuy {
   const daThanhToan = l.thanhToanLuc !== null
   const con = Date.parse(l.thoiGianBatDau) - Date.now()
-  const tiLe = !daThanhToan ? 0 : l.trangThai === 'TU_CHOI' ? 0.5 : con >= 4 * GIO ? 1 : con >= GIO ? 0.5 : 0
+  const tiLe = !daThanhToan ? 0 : l.trangThai === 'TU_CHOI' ? 1 : con >= 4 * GIO ? 1 : con >= GIO ? 0.5 : 0
   return { tiLe, soTienHoan: l.tongTien * tiLe, daThanhToan }
 }
 

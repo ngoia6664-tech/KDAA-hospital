@@ -155,7 +155,7 @@ Với bác sĩ, `bacSi` là:
 
 Body kết quả: `{ "chanDoan": "...", "chiSo": { "huyetAp": "120/80", "mach": 78, "nhietDo": 36.8 }, "loiDan": "...", "donThuoc": [{ "tenThuoc", "lieuDung", "soLuong" }], "daThuTienMat": true }`. Chỉ `chanDoan` bắt buộc; từng chỉ số có thể `null`. TU_VAN: không gửi dòng thuốc nào. TIEN_MAT: phải có `daThuTienMat: true`.
 
-**`GET /lich-hen/:id/xem-truoc-huy`** → `{ "tiLe": 0.5, "soTienHoan": 190000, "daThanhToan": true }`. `tiLe` là 1, 0.5 hoặc 0; chưa thanh toán thì `0`, `0`, `false`. Lịch đang TU_CHOI mà bệnh nhân tự hủy: luôn hoàn 50%, không xét giờ. Frontend **không tự tính** tỉ lệ. Đang DANG_DEN/DANG_KHAM: 409 `TRANG_THAI_DA_DOI`.
+**`GET /lich-hen/:id/xem-truoc-huy`** → `{ "tiLe": 0.5, "soTienHoan": 190000, "daThanhToan": true }`. `tiLe` là 1, 0.5 hoặc 0; chưa thanh toán thì `0`, `0`, `false`. Lịch đang TU_CHOI mà bệnh nhân tự hủy: luôn hoàn 100%, không xét giờ. Frontend **không tự tính** tỉ lệ. Đang DANG_DEN/DANG_KHAM: 409 `TRANG_THAI_DA_DOI`.
 
 **`GET /lich-hen/:id/tin-nhan?truoc=120`** → 50 tin cũ hơn tin id 120 (bỏ `truoc`: 50 tin mới nhất), **cũ trước, mới sau**:
 ```json
