@@ -56,7 +56,7 @@ export interface BacSi {
 }
 export interface DanhGia { soSao: number; nhanXet: string | null; ngay: string }
 export interface ChiTietBacSi extends BacSi { gioiThieu: string | null; danhGia: DanhGia[] }
-export interface KhungTrong { batDau: string; ketThuc: string }
+export interface KhungTrong { batDau: string; ketThuc: string; daDat: boolean }
 
 export interface LichHen {
   id: number; loai: LoaiLich; trangThai: TrangThaiLich

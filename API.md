@@ -87,7 +87,7 @@ Với bác sĩ, `bacSi` là:
 ```
   Quản trị thêm `&choLichId=15` để chỉ lấy bác sĩ cùng chuyên khoa còn trống đúng giờ của lịch 15 (hộp "Đổi bác sĩ").
 - **`GET /bac-si/:id`** → như trên, thêm `"gioiThieu"` và `"danhGia": [{ "soSao": 5, "nhanXet": "Tận tình", "ngay": "..." }]`. Không có SĐT, Zalo, email, link Meet (QT-08).
-- **`GET /bac-si/:id/khung-trong?ngay=2026-12-28&loai=TU_VAN`** → `[{ "batDau": "2026-12-28T02:00:00.000Z", "ketThuc": "2026-12-28T02:30:00.000Z" }]`. Đã trừ lịch đã đặt và giờ sai QT-01. Không còn khung: `[]`. Khi đặt, gửi nguyên chuỗi `batDau`.
+- **`GET /bac-si/:id/khung-trong?ngay=2026-12-28&loai=TU_VAN`** → `[{ "batDau": "2026-12-28T02:00:00.000Z", "ketThuc": "2026-12-28T02:30:00.000Z", "daDat": false }]`. Khung đã có lịch vẫn trả về với `daDat: true`; giờ sai QT-01 bị bỏ. Không có lịch rảnh: `[]`. Khi đặt, gửi nguyên chuỗi `batDau`.
 
 ## 4. Lịch hẹn
 

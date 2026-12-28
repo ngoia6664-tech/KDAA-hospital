@@ -47,6 +47,7 @@ export function TrangChu() {
           </Link>
         ))}
       </div>
+      <Link to="/bang-gia" className="lienKet">Xem bảng giá dịch vụ<BieuTuong ten="next" co={16} /></Link>
       <a className="capCuu" href="tel:115"><BieuTuong ten="phone" co={20} /><span>Trường hợp khẩn cấp, gọi <b>115</b></span></a>
       <div className="dauNhom">
         <h2>Lịch hẹn sắp tới</h2>

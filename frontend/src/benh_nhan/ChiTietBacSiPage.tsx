@@ -13,7 +13,6 @@ export function ChiTietBacSiPage() {
 
   return (
     <>
-      <Link to="/bac-si" className="quayLai"><BieuTuong ten="back" co={20} />Danh sách bác sĩ</Link>
       <h1>{bs.hoTen}</h1>
       <div className="hop">
         <ThongTinBS bs={bs} />

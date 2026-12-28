@@ -54,6 +54,7 @@ export default function App() {
               <>
                 <Route path="/" element={<BN.TrangChu />} />
                 <Route path="/ho-so" element={<BN.HoSoPage />} />
+                <Route path="/bang-gia" element={<BN.BangGiaPage />} />
                 <Route path="/bac-si" element={<BN.TimBacSiPage />} />
                 <Route path="/bac-si/:id" element={<BN.ChiTietBacSiPage />} />
                 <Route path="/dat-tu-van" element={<BN.DatLichTuVanPage />} />

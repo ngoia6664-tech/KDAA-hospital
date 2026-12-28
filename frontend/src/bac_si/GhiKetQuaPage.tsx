@@ -35,7 +35,8 @@ function FormKetQua({ lich }: { lich: ChiTietLich }) {
         donThuoc: thuoc.map((k) => ({ tenThuoc: chu(`ten${k}`), lieuDung: chu(`lieu${k}`), soLuong: Number(chu(`sl${k}`)) })),
         ...(tienMat && { daThuTienMat: daThu }),
       })
-      chuyen(`/lich-hen/${lich.id}`, { replace: true })
+      if (window.history.state?.idx > 0) chuyen(-1) // về chi tiết lịch, không để trùng trong lịch sử
+      else chuyen(`/lich-hen/${lich.id}`, { replace: true })
     } catch (err) {
       datLoi((err as LoiApi).thongBao)
       khoa.current = false
@@ -91,7 +92,6 @@ export function GhiKetQuaPage() {
   return (
     <>
       <h1>Kết quả lịch #{id}</h1>
-      <Link to={`/lich-hen/${id}`} className="quayLai"><BieuTuong ten="back" co={20} />Về chi tiết lịch</Link>
       <div className="hop">
         <div className="bs">
           <ChuCai ten={lich.nguoiKham.hoTen} />

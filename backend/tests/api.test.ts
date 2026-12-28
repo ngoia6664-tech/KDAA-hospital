@@ -94,7 +94,10 @@ describe('Đặt lịch', () => {
     expect(kq.map((k) => k.status).sort()).toEqual([201, 409]);
     expect(kq.find((k) => k.status === 409)!.body.maLoi).toBe('KHUNG_GIO_TRUNG');
     const khung = (await goi(MAI, 'GET', `/bac-si/2/khung-trong?ngay=${ngaySau(4)}&loai=TU_VAN`)).body;
-    expect(khung[0].batDau).toBe(gioVN(ngaySau(4), '08:30').toISOString());
+    expect(khung.slice(0, 2)).toMatchObject([
+      { batDau: gioVN(ngaySau(4), '08:00').toISOString(), daDat: true },
+      { batDau: gioVN(ngaySau(4), '08:30').toISOString(), daDat: false },
+    ]);
   });
   it('nhiều người tranh cùng khung giờ liên tục: luôn 1 được, còn lại 409, không deadlock', async () => {
     for (const gio of ['08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30']) {

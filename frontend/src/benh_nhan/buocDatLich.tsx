@@ -88,39 +88,52 @@ export function ChonHoSo({ chon, dat }: { chon?: number; dat: (h: HoSo) => void 
   )
 }
 
-export function ChonNgay({ chon, dat }: { chon: string; dat: (n: string) => void }) {
+/** 14 ngày tới, ghi chú ngày bác sĩ đã kín hoặc không nhận lịch. Đặt `key` theo bác sĩ. */
+export function ChonNgay({ bacSiId, loai, chon, dat }: { bacSiId: number; loai: LoaiLich; chon: string; dat: (n: string) => void }) {
+  const cacNgay = Array.from({ length: 14 }, (_, i) => ngayVN(i))
+  // shortcut: hỏi 14 lần API khung giờ; khi chậm thì thêm một API trả tình trạng cả 14 ngày.
+  // Lỗi thì chỉ mất ghi chú, vẫn chọn ngày được.
+  const { duLieu } = useTai(() => Promise.all(cacNgay.map((n) => api.layKhungTrong(bacSiId, n, loai))))
+  const ghiChu = (i: number) => {
+    const ds = duLieu?.[i]
+    if (!ds || ds.some((k) => !k.daDat)) return null
+    return ds.length ? 'Hết chỗ' : 'Không có lịch'
+  }
   return (
     <div className="luoi ngay" role="group" aria-label="Ngày khám, trong 14 ngày tới">
-      {Array.from({ length: 14 }, (_, i) => ngayVN(i)).map((n) => (
+      {cacNgay.map((n, i) => (
         <button key={n} type="button" className={chon === n ? 'chon' : ''} aria-pressed={chon === n} onClick={() => dat(n)}>
-          {ngay(n).replace(/\/\d{4}$/, '')}
+          <span>{ngay(n).replace(/\/\d{4}$/, '')}{ghiChu(i) && <small>{ghiChu(i)}</small>}</span>
         </button>
       ))}
     </div>
   )
 }
 
-/** Khung trống của một bác sĩ trong ngày; hết thì gợi ý bác sĩ khác cùng chuyên khoa. Đặt `key` theo bác sĩ + ngày. */
+/** Khung giờ của một bác sĩ trong ngày, giờ đã đặt bị khóa; hết chỗ thì gợi ý bác sĩ khác cùng chuyên khoa. Đặt `key` theo bác sĩ + ngày. */
 export function ChonGio({ bacSi, ngayKham, loai, chon, dat, khac, doiBacSi }: {
   bacSi: BacSi; ngayKham: string; loai: LoaiLich; chon: string; dat: (g: string) => void; khac: BacSi[]; doiBacSi: (b: BacSi) => void
 }) {
   const { duLieu, loi, taiLai } = useTai(() => api.layKhungTrong(bacSi.id, ngayKham, loai))
   if (loi) return <Loi thongBao={loi} thuLai={taiLai} />
   if (!duLieu) return <DangTai />
-  if (duLieu.length) return (
-    <div className="luoi" role="group" aria-label="Giờ khám">
-      {duLieu.map((k) => (
-        <button key={k.batDau} type="button" className={chon === k.batDau ? 'chon' : ''} aria-pressed={chon === k.batDau} onClick={() => dat(k.batDau)}>
-          {gio(k.batDau)}
-        </button>
-      ))}
-    </div>
-  )
+  const conCho = duLieu.some((k) => !k.daDat)
   const goiY = khac.filter((b) => b.id !== bacSi.id)
   return (
     <>
-      <p role="status">{bacSi.hoTen} đã hết khung trống ngày {ngay(ngayKham)}. Hãy chọn ngày khác{goiY.length ? ' hoặc bác sĩ cùng chuyên khoa:' : '.'}</p>
-      <ChonBacSi ds={goiY} dat={doiBacSi} />
+      <div className="luoi" role="group" aria-label="Giờ khám">
+        {duLieu.map((k) => (
+          <button key={k.batDau} type="button" disabled={k.daDat} className={chon === k.batDau ? 'chon' : ''} aria-pressed={chon === k.batDau} onClick={() => dat(k.batDau)}>
+            {gio(k.batDau)}{k.daDat && <small>Đã đặt</small>}
+          </button>
+        ))}
+      </div>
+      {!conCho && (
+        <>
+          <p role="status">{bacSi.hoTen} đã hết khung trống ngày {ngay(ngayKham)}. Hãy chọn ngày khác{goiY.length ? ' hoặc bác sĩ cùng chuyên khoa:' : '.'}</p>
+          {goiY.length > 0 && <ChonBacSi ds={goiY} dat={doiBacSi} />}
+        </>
+      )}
     </>
   )
 }

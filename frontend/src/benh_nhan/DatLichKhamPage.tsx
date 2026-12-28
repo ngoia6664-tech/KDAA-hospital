@@ -86,7 +86,7 @@ export function DatLichKhamPage() {
       {buoc === 4 && bacSi && (
         <>
           {loiGio && <Loi thongBao={`${loiGio}. Hãy chọn giờ khác.`} />}
-          <ChonNgay chon={ngayKham} dat={(n) => { datNgay(n); datGio(''); datLoiGio(undefined) }} />
+          <ChonNgay key={bacSi.id} bacSiId={bacSi.id} loai="TAI_NHA" chon={ngayKham} dat={(n) => { datNgay(n); datGio(''); datLoiGio(undefined) }} />
           {ngayKham && (
             <ChonGio key={bacSi.id + ngayKham} bacSi={bacSi} ngayKham={ngayKham} loai="TAI_NHA" chon={gioKham}
               dat={(g) => { datGio(g); datLoiGio(undefined) }} khac={dsBacSi} doiBacSi={doiBacSi} />

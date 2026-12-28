@@ -53,7 +53,7 @@ export function DatLichTuVanPage() {
           {bacSi && !dichVu && <Loi thongBao="Chuyên khoa này chưa mở tư vấn trực tuyến, hãy chọn bác sĩ khác." />}
         </>
       )}
-      {buoc === 1 && <ChonNgay chon={ngayKham} dat={(n) => { datNgay(n); datGio(''); datLoiGio(undefined) }} />}
+      {buoc === 1 && bacSi && <ChonNgay key={bacSi.id} bacSiId={bacSi.id} loai="TU_VAN" chon={ngayKham} dat={(n) => { datNgay(n); datGio(''); datLoiGio(undefined) }} />}
       {buoc === 2 && bacSi && (
         <>
           {loiGio && <Loi thongBao={`${loiGio}. Hãy chọn giờ khác.`} />}

@@ -33,16 +33,15 @@ export function kiemTraTrongLichRanh(batDau: Date, loai: LoaiLich, lichRanh: Khu
   }
 }
 
-/** Cắt lịch rảnh thành các khung, bỏ khung đã có lịch và khung sai QT-01. */
-export function sinhKhungTrong(loai: LoaiLich, lichRanh: KhungGioRanh[], daDat: KhoangGio[], hienTai: Date): KhoangGio[] {
-  const ketQua: KhoangGio[] = [];
+/** Cắt lịch rảnh thành các khung, đánh dấu khung đã có lịch (daDat), bỏ khung sai QT-01. */
+export function sinhKhungTrong(loai: LoaiLich, lichRanh: KhungGioRanh[], daDat: KhoangGio[], hienTai: Date) {
+  const ketQua: (KhoangGio & { daDat: boolean })[] = [];
   for (const r of lichRanh) {
     const het = gioVN(r.ngay, r.gioKetThuc);
     let batDau = gioVN(r.ngay, r.gioBatDau);
     for (let ketThuc = tinhKetThuc(batDau, loai); ketThuc <= het; batDau = ketThuc, ketThuc = tinhKetThuc(batDau, loai)) {
-      if (daDat.some((d) => batDau < d.ketThuc && ketThuc > d.batDau)) continue;
       try { kiemTraThoiDiem(batDau, loai, hienTai); } catch { continue; }
-      ketQua.push({ batDau, ketThuc });
+      ketQua.push({ batDau, ketThuc, daDat: daDat.some((d) => batDau < d.ketThuc && ketThuc > d.batDau) });
     }
   }
   return ketQua;

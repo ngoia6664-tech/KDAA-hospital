@@ -520,8 +520,8 @@ export const mock: Api = {
     for (const r of ranh) {
       const het = Date.parse(thoiDiemVN(ngay, r.gioKetThuc))
       for (let t = Date.parse(thoiDiemVN(ngay, r.gioBatDau)); t + dai <= het; t += dai)
-        if (hopLeGio(db, bacSiId, t, loai) && !trungLich(db, bacSiId, t, t + dai))
-          kq.push({ batDau: new Date(t).toISOString(), ketThuc: new Date(t + dai).toISOString() })
+        if (hopLeGio(db, bacSiId, t, loai))
+          kq.push({ batDau: new Date(t).toISOString(), ketThuc: new Date(t + dai).toISOString(), daDat: !!trungLich(db, bacSiId, t, t + dai) })
     }
     return kq
   }),

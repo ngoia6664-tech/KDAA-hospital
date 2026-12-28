@@ -17,14 +17,14 @@ const vao = async (sdt: string) => luuToken((await mock.dangNhap(sdt, '123456'))
 const nem = (p: Promise<unknown>, status: number, maLoi: string) => assert.rejects(p, { status, maLoi })
 
 await vao('0900000011')
-const [khung] = await mock.layKhungTrong(3, ngayVN(4), 'TU_VAN')
+const khung = (await mock.layKhungTrong(3, ngayVN(4), 'TU_VAN')).find((k) => !k.daDat)!
 const yeuCau = { loai: 'TU_VAN', bacSiId: 3, dichVuId: 3, hoSoId: 1, thoiGianBatDau: khung.batDau, trieuChung: 'Ho', hinhThucThanhToan: 'TRUC_TUYEN' } as const
 const moi = await mock.datLich(yeuCau)
 assert.equal(moi.trangThai, 'CHO_XAC_NHAN')
 assert.equal(moi.daThanhToan, true)
 assert.equal(moi.lienHeBacSi, null)
 await nem(mock.datLich(yeuCau), 409, 'KHUNG_GIO_TRUNG')
-assert.ok(!(await mock.layKhungTrong(3, ngayVN(4), 'TU_VAN')).some((k) => k.batDau === khung.batDau))
+assert.equal((await mock.layKhungTrong(3, ngayVN(4), 'TU_VAN')).find((k) => k.batDau === khung.batDau)?.daDat, true)
 
 // Mốc hoàn tiền: lịch mới còn nhiều ngày, 20 còn ~3 giờ, 21 còn ~40 phút, 15 chưa trả.
 assert.equal((await mock.xemTruocHuy(moi.id)).tiLe, 1)

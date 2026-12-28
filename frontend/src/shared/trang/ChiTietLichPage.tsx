@@ -70,7 +70,6 @@ export function ChiTietLichPage() {
 
   return (
     <>
-      <Link to={vaiTro === 'QUAN_TRI' ? '/quan-tri/lich-hen' : '/lich-hen'} className="quayLai"><BieuTuong ten="back" co={20} />Danh sách lịch hẹn</Link>
       <h1>Lịch hẹn #{lich.id}</h1>
       {moiDat && lich.trangThai === 'CHO_XAC_NHAN' && <p className="thanhCong" role="status">Đã đặt lịch, chờ bác sĩ xác nhận.</p>}
       <p><NhanTrangThai trangThai={lich.trangThai} /></p>

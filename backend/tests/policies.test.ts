@@ -31,11 +31,12 @@ describe('KhungGioPolicy', () => {
     expect(() => kiemTraTrongLichRanh(luc('09:00'), 'TAI_NHA', ranh)).not.toThrow();
     expect(() => kiemTraTrongLichRanh(luc('09:30'), 'TAI_NHA', ranh)).toThrow('lịch rảnh');
   });
-  it('sinh khung, bỏ khung đã đặt và khung quá sát giờ', () => {
+  it('sinh khung: đánh dấu khung đã đặt, bỏ khung quá sát giờ', () => {
     const daDat = [{ batDau: luc('09:00'), ketThuc: luc('09:30') }];
     const khung = sinhKhungTrong('TU_VAN', ranh, daDat, luc('06:30'));
-    expect(khung.map((k) => +k.batDau)).toEqual(['08:30', '09:30', '10:00', '10:30', '11:00'].map((g) => +luc(g)));
-    expect(sinhKhungTrong('TAI_NHA', ranh, daDat, hienTai).map((k) => +k.batDau)).toEqual(['08:00', '10:00'].map((g) => +luc(g)));
+    expect(khung.map((k) => +k.batDau)).toEqual(['08:30', '09:00', '09:30', '10:00', '10:30', '11:00'].map((g) => +luc(g)));
+    expect(khung.map((k) => k.daDat)).toEqual([false, true, false, false, false, false]);
+    expect(sinhKhungTrong('TAI_NHA', ranh, daDat, hienTai).map((k) => [+k.batDau, k.daDat])).toEqual([[+luc('08:00'), false], [+luc('09:00'), true], [+luc('10:00'), false]]);
   });
 });
 
