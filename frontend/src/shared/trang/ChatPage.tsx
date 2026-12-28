@@ -138,8 +138,8 @@ function Chat({ id }: { id: number }) {
 
       {moDuoc && (
         <form className="soanTin" onSubmit={gui}>
-          <label>Tin nhắn
-            <textarea rows={2} maxLength={1000} value={noiDung} onChange={(e) => datNoiDung(e.target.value)} onKeyDown={enter} />
+          <label><span className="chiDoc">Tin nhắn</span>
+            <textarea rows={1} placeholder="Nhập tin nhắn…" maxLength={1000} value={noiDung} onChange={(e) => datNoiDung(e.target.value)} onKeyDown={enter} />
           </label>
           <button className="chinh" disabled={!noiDung.trim()}><BieuTuong ten="send" co={20} />Gửi</button>
         </form>

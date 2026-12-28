@@ -369,6 +369,14 @@ input[type=file] { padding: 8px; }
 .gon .luoi { margin-top: 8px; }
 .soanTin { margin-top: auto; border-top: 1px solid var(--vien); }
 .soanTin label { min-width: 0; }
+/* Điện thoại: khung liên hệ gọn một hàng để chừa chỗ cho tin nhắn. */
+@media (max-width: 767px) {
+  .hoiThoai .gon { padding: 10px; }
+  .hoiThoai h1 { font-size: 20px; }
+  .hoiThoai .gon .luoi { flex-wrap: nowrap; gap: 6px; }
+  .hoiThoai .gon .nut { flex: 1; min-width: 0; padding: 4px 6px; font-size: 14px; line-height: 1.25; }
+  .hoiThoai .gon .nut .bieuTuong { display: none; }
+}
 @media (min-width: 768px) { .hoiThoai { min-height: calc(100dvh - 92px - var(--cao-nav) - 48px); } .hoiThoai h1 { font-size: 29px; } }
 
 button.the.theTin { display: flex; justify-content: flex-start; align-items: center; gap: 12px; }
