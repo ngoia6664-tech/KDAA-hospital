@@ -35,7 +35,7 @@ export function KhungApp() {
   const trongDanhMuc = DANH_MUC.includes(pathname)
   const tenTrang = trongDanhMuc ? 'Danh mục'
     : [...menu, ...TRANG_KHAC].find(([d]) => pathname === d || (d !== '/' && pathname.startsWith(d + '/')))?.[1]
-  const hieu = <Link to="/" className="hieu"><BieuTuong ten="logo" co={28} />KDAA Hospital</Link>
+  const hieu = <Link to="/" className="hieu"><BieuTuong ten="logo" co={28} />TADA Hospital</Link>
 
   // Trang không nằm trong menu là trang con: thay logo trên thanh bằng nút quay lại.
   const trangCon = !trongDanhMuc && !menu.some(([d]) => d === pathname)

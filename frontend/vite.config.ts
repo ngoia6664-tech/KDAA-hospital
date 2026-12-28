@@ -10,7 +10,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'KDAA Hospital', short_name: 'KDAA', lang: 'vi',
+        name: 'TADA Hospital', short_name: 'TADA', lang: 'vi',
         description: 'Tư vấn y tế và đặt lịch khám tại nhà',
         display: 'standalone', start_url: '/', theme_color: '#A13529', background_color: '#FFFAF2',
         icons: [

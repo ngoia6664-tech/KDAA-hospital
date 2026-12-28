@@ -4,7 +4,7 @@ SET TIME ZONE 'Asia/Ho_Chi_Minh';
 INSERT INTO nguoi_dung (id, ho_ten, so_dien_thoai, email, mat_khau_bam, vai_tro)
 SELECT id, ho_ten, sdt, email, '$2b$10$BhktBkuUy9eYRzf.SYE6d.D5JVOoI2juPORTGFoc6eIIDH5mT6Rye', vai_tro
 FROM (VALUES
-  (1,  'Quản trị KDAA Hospital',    '0900000001', 'quantri@example.com', 'QUAN_TRI'),
+  (1,  'Quản trị TADA Hospital',    '0900000001', 'quantri@example.com', 'QUAN_TRI'),
   (2,  'BS. Nguyễn Văn An',   '0900000002', 'an@example.com',      'BAC_SI'),
   (3,  'BS. Phạm Thu Hà',     '0900000003', 'ha@example.com',      'BAC_SI'),
   (4,  'BS. Đỗ Minh Khôi',    '0900000004', 'khoi@example.com',    'BAC_SI'),

@@ -62,7 +62,7 @@ export function taoMayChu() {
   app.disable('x-powered-by');
   app.use(cors({ origin: config.clientUrl }));
   app.use(express.json());
-  app.get('/', (_req, res) => { res.send('KDAA Hospital API đang chạy'); });
+  app.get('/', (_req, res) => { res.send('TADA Hospital API đang chạy'); });
   app.use('/api', taoRoutes(
     new TaiKhoanController(taiKhoan, new HoSoService(kho.hoSo), thongBao),
     new DanhMucController(danhMuc, bacSi, taiKhoan, new ThongKeService(new ThongKeRepository(), kho.bacSi)),
@@ -74,5 +74,5 @@ export function taoMayChu() {
 }
 
 if (require.main === module) {
-  taoMayChu().http.listen(config.port, () => console.log(`KDAA Hospital API: http://localhost:${config.port}`));
+  taoMayChu().http.listen(config.port, () => console.log(`TADA Hospital API: http://localhost:${config.port}`));
 }

@@ -5,7 +5,7 @@ import { BieuTuong } from '../thanhPhan.tsx'
 export const KhungVao = ({ children }: { children: ReactNode }) => (
   <div className="vao">
     <div className="vaoBen">
-      <span className="hieu"><BieuTuong ten="logo" co={32} />KDAA Hospital</span>
+      <span className="hieu"><BieuTuong ten="logo" co={32} />TADA Hospital</span>
       <img src="/art/phong-kham.svg" alt="" width="250" height="216" />
     </div>
     <main>{children}</main>

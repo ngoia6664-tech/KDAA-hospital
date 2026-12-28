@@ -1,4 +1,4 @@
-# KDAA Hospital
+# TADA Hospital
 
 Hệ thống tư vấn y tế và đặt lịch khám tại nhà trên nền tảng di động. Đây là ứng dụng web chạy tốt trên điện thoại, cài được như app (PWA), và là sản phẩm demo của đồ án môn **Phân tích thiết kế hệ thống thông tin**.
 

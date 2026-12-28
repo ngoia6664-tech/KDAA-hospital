@@ -64,7 +64,7 @@ function taoKho(): Kho {
     linkMeet: 'https://meet.google.com/abc-defg-hij', diemDanhGia: diem, trangThaiDuyet: duyet, lyDoTuChoi: null,
   })
   const nguoiDung = [
-    nguoi(1, 'Quản trị KDAA Hospital', 'quantri@example.com', 'QUAN_TRI'),
+    nguoi(1, 'Quản trị TADA Hospital', 'quantri@example.com', 'QUAN_TRI'),
     nguoi(2, 'BS. Nguyễn Văn An', 'an@example.com', 'BAC_SI', bs(1, 10, 4.5)),
     nguoi(3, 'BS. Lê Thị Bích', 'bich@example.com', 'BAC_SI', bs(2, 8, 0)),
     nguoi(4, 'BS. Phạm Quốc Cường', 'cuong@example.com', 'BAC_SI', bs(3, 12, 0)),

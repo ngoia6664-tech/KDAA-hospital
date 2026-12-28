@@ -1,4 +1,4 @@
--- Lược đồ CSDL KDAA Hospital: 15 bảng (báo cáo mục 2.11)
+-- Lược đồ CSDL TADA Hospital: 15 bảng (báo cáo mục 2.11)
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 
 CREATE TABLE nguoi_dung (
