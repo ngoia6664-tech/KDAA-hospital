@@ -1,6 +1,4 @@
-# API KDAA Hospital: hợp đồng giữa backend và frontend
-
-Chỗ ghi **[bổ sung]** là chi tiết backend chốt thêm vì đề bài chưa nói.
+# API KDAA Hospital
 
 ## 1. Quy ước chung
 
@@ -15,7 +13,7 @@ Lỗi luôn có dạng:
 ```json
 { "maLoi": "KHUNG_GIO_TRUNG", "thongBao": "Khung giờ vừa có người đặt" }
 ```
-Hiện thẳng `thongBao` cho người dùng; chỉ rẽ nhánh theo `maLoi`. Lỗi Zod có thêm `"chiTiet": { "soDienThoai": "Số điện thoại không hợp lệ" }` **[bổ sung]**.
+Hiện thẳng `thongBao` cho người dùng; chỉ rẽ nhánh theo `maLoi`. Lỗi Zod có thêm `"chiTiet": { "soDienThoai": "Số điện thoại không hợp lệ" }`.
 
 | Status | maLoi | Khi nào |
 |---|---|---|
@@ -43,7 +41,7 @@ Hiện thẳng `thongBao` cho người dùng; chỉ rẽ nhánh theo `maLoi`. L�
 
 **`POST /auth/dang-ky`** (không cần token), `multipart/form-data`:
 - Chung: `vai_tro` (`BENH_NHAN` | `BAC_SI`), `ho_ten`, `so_dien_thoai` (10 số, bắt đầu 0), `email`, `mat_khau` (từ 6 ký tự).
-- Bệnh nhân thêm: `ngay_sinh`, `gioi_tinh` (`NAM` | `NU`) để tạo hồ sơ BAN_THAN **[bổ sung]**.
+- Bệnh nhân thêm: `ngay_sinh`, `gioi_tinh` (`NAM` | `NU`) để tạo hồ sơ BAN_THAN.
 - Bác sĩ thêm: `chuyen_khoa_id`, `so_nam_kinh_nghiem`, `so_chung_chi`, `gioi_thieu` (tùy chọn), `anh_chung_chi` (JPG/PNG, tối đa 5 MB).
 - Trả 201 cùng dạng với đăng nhập, vào thẳng ứng dụng.
 
@@ -76,18 +74,18 @@ Với bác sĩ, `bacSi` là:
   "quanHe": "BAN_THAN", "tienSuBenh": null, "diUng": "Penicillin"
 }
 ```
-`quanHe`: `BAN_THAN`, `CHA`, `ME`, `CON`, `VO_CHONG`, `KHAC`. Body gửi lên là đối tượng trên bỏ `id`. Mỗi tài khoản có đúng một hồ sơ BAN_THAN: không tạo thêm, không đổi quan hệ của nó **[bổ sung]**. Không xóa được hồ sơ BAN_THAN **[bổ sung]** hoặc hồ sơ đã có lịch: 409 `DANG_DUOC_SU_DUNG`.
+`quanHe`: `BAN_THAN`, `CHA`, `ME`, `CON`, `VO_CHONG`, `KHAC`. Body gửi lên là đối tượng trên bỏ `id`. Mỗi tài khoản có đúng một hồ sơ BAN_THAN: không tạo thêm, không đổi quan hệ của nó. Không xóa được hồ sơ BAN_THAN hoặc hồ sơ đã có lịch: 409 `DANG_DUOC_SU_DUNG`.
 
 ## 3. Danh mục và bác sĩ
 
-- **`GET /chuyen-khoa`** **không cần token [bổ sung]**, vì form đăng ký bác sĩ phải chọn chuyên khoa → `[{ "id": 1, "ten": "Nội khoa", "moTa": "..." }]`
+- **`GET /chuyen-khoa`** **không cần token**, vì form đăng ký bác sĩ phải chọn chuyên khoa → `[{ "id": 1, "ten": "Nội khoa", "moTa": "..." }]`
 - **`GET /dich-vu?loai=TAI_NHA`** (chỉ dịch vụ đang áp dụng) → `[{ "id": 2, "chuyenKhoaId": 1, "tenChuyenKhoa": "Nội khoa", "ten": "Khám nội tại nhà", "loai": "TAI_NHA", "gia": 350000, "thoiLuongPhut": 60, "dangApDung": true }]`
 - **`GET /khu-vuc`** (chỉ quận đang hoạt động) → `[{ "id": 1, "tenQuan": "Đống Đa", "phiDiLai": 30000, "dangHoatDong": true }]`
 - **`GET /bac-si?chuyenKhoaId=1`** (chỉ DA_DUYET, không bị khóa):
 ```json
 [{ "id": 2, "hoTen": "BS. Nguyễn Văn An", "chuyenKhoaId": 1, "tenChuyenKhoa": "Nội khoa", "soNamKinhNghiem": 10, "diemDanhGia": 4.5, "soDanhGia": 2 }]
 ```
-  Quản trị thêm `&choLichId=15` để chỉ lấy bác sĩ cùng chuyên khoa còn trống đúng giờ của lịch 15 (hộp "Đổi bác sĩ") **[bổ sung]**.
+  Quản trị thêm `&choLichId=15` để chỉ lấy bác sĩ cùng chuyên khoa còn trống đúng giờ của lịch 15 (hộp "Đổi bác sĩ").
 - **`GET /bac-si/:id`** → như trên, thêm `"gioiThieu"` và `"danhGia": [{ "soSao": 5, "nhanXet": "Tận tình", "ngay": "..." }]`. Không có SĐT, Zalo, email, link Meet (QT-08).
 - **`GET /bac-si/:id/khung-trong?ngay=2026-12-28&loai=TU_VAN`** → `[{ "batDau": "2026-12-28T02:00:00.000Z", "ketThuc": "2026-12-28T02:30:00.000Z" }]`. Đã trừ lịch đã đặt và giờ sai QT-01. Không còn khung: `[]`. Khi đặt, gửi nguyên chuỗi `batDau`.
 
@@ -106,7 +104,7 @@ Với bác sĩ, `bacSi` là:
   "quaHanXacNhan": false, "soTinChuaDoc": 0
 }
 ```
-`quaHanXacNhan` **[bổ sung]**: `true` khi CHO_XAC_NHAN quá 2 giờ, tính theo giờ máy chủ; trang quản trị tô đỏ theo cờ này.
+`quaHanXacNhan`: `true` khi CHO_XAC_NHAN quá 2 giờ, tính theo giờ máy chủ; trang quản trị tô đỏ theo cờ này.
 
 ### Chi tiết: **`GET /lich-hen/:id`** (người đặt, bác sĩ của lịch, quản trị) = `LichHen` cộng thêm:
 ```json
@@ -157,7 +155,7 @@ Với bác sĩ, `bacSi` là:
 
 Body kết quả: `{ "chanDoan": "...", "chiSo": { "huyetAp": "120/80", "mach": 78, "nhietDo": 36.8 }, "loiDan": "...", "donThuoc": [{ "tenThuoc", "lieuDung", "soLuong" }], "daThuTienMat": true }`. Chỉ `chanDoan` bắt buộc; từng chỉ số có thể `null`. TU_VAN: không gửi dòng thuốc nào. TIEN_MAT: phải có `daThuTienMat: true`.
 
-**`GET /lich-hen/:id/xem-truoc-huy`** → `{ "tiLe": 0.5, "soTienHoan": 190000, "daThanhToan": true }`. `tiLe` là 1, 0.5 hoặc 0; chưa thanh toán thì `0`, `0`, `false`. Lịch đang TU_CHOI mà bệnh nhân tự hủy: luôn hoàn 50%, không xét giờ (chủ dự án chốt). Frontend **không tự tính** tỉ lệ. Đang DANG_DEN/DANG_KHAM: 409 `TRANG_THAI_DA_DOI`.
+**`GET /lich-hen/:id/xem-truoc-huy`** → `{ "tiLe": 0.5, "soTienHoan": 190000, "daThanhToan": true }`. `tiLe` là 1, 0.5 hoặc 0; chưa thanh toán thì `0`, `0`, `false`. Lịch đang TU_CHOI mà bệnh nhân tự hủy: luôn hoàn 50%, không xét giờ. Frontend **không tự tính** tỉ lệ. Đang DANG_DEN/DANG_KHAM: 409 `TRANG_THAI_DA_DOI`.
 
 **`GET /lich-hen/:id/tin-nhan?truoc=120`** → 50 tin cũ hơn tin id 120 (bỏ `truoc`: 50 tin mới nhất), **cũ trước, mới sau**:
 ```json
@@ -167,13 +165,13 @@ Xem được ở DA_XAC_NHAN, DANG_DEN, DANG_KHAM, HOAN_THANH; còn lại 403 `C
 
 ## 5. Bác sĩ
 
-- **`/lich-ranh`**: `GET` (của mình, từ hôm nay), `POST`, `PUT /:id`, `DELETE /:id`. Đối tượng `{ "id": 1, "ngay": "2026-12-28", "gioBatDau": "08:00", "gioKetThuc": "12:00" }`. Khung đã có lịch hẹn: 409 `DANG_DUOC_SU_DUNG`. Chồng khung rảnh khác của mình: 409 `DA_TON_TAI` **[bổ sung]**.
+- **`/lich-ranh`**: `GET` (của mình, từ hôm nay), `POST`, `PUT /:id`, `DELETE /:id`. Đối tượng `{ "id": 1, "ngay": "2026-12-28", "gioBatDau": "08:00", "gioKetThuc": "12:00" }`. Khung đã có lịch hẹn: 409 `DANG_DUOC_SU_DUNG`. Chồng khung rảnh khác của mình: 409 `DA_TON_TAI`.
 - **`PUT /bac-si/toi`** `{ "gioiThieu", "zalo", "linkMeet" }` → đối tượng `nguoiDung` như `GET /auth/toi`.
 
 ## 6. Quản trị (`QUAN_TRI`)
 
 - **`GET /quan-tri/tai-khoan?vaiTro=&trangThai=`** → `[{ "id", "hoTen", "soDienThoai", "email", "vaiTro", "trangThai", "ngayTao", "bacSi": null }]`. `bacSi` với bác sĩ: như mục 2, thêm `"coAnhChungChi": true`. `trangThai` là trạng thái tài khoản; lọc CHO_DUYET làm ở frontend.
-- **`GET /quan-tri/bac-si/:id/anh-chung-chi`** → tệp ảnh, cần token **[bổ sung]**. Không đặt thẳng vào `<img src>`: tải bằng `fetch` có token, rồi `URL.createObjectURL`.
+- **`GET /quan-tri/bac-si/:id/anh-chung-chi`** → tệp ảnh, cần token. Không đặt thẳng vào `<img src>`: tải bằng `fetch` có token, rồi `URL.createObjectURL`.
 - **`POST /quan-tri/bac-si/:id/duyet`** · **`/tu-choi`** `{ "lyDo" }` · **`POST /quan-tri/tai-khoan/:id/khoa`** · **`/mo-khoa`** → đối tượng tài khoản. Tự khóa mình: 403 `KHONG_CO_QUYEN`.
 - **`/quan-tri/chuyen-khoa`** `{ ten, moTa }`, **`/quan-tri/dich-vu`** `{ chuyenKhoaId, ten, loai, gia, dangApDung }`, **`/quan-tri/khu-vuc`** `{ tenQuan, phiDiLai, dangHoatDong }`: `GET` (cả mục đã ngừng), `POST`, `PUT /:id`, `DELETE /:id`. `thoiLuongPhut` máy chủ tự đặt theo loại (30/60). Đang được dùng thì xóa báo 409: gợi ý "Ngừng áp dụng".
 - **`POST /quan-tri/lich-hen/:id/doi-bac-si`** `{ "bacSiId" }` (TU_CHOI → CHO_XAC_NHAN) · **`POST /quan-tri/lich-hen/:id/huy`** `{ "lyDo" }` (CHO_XAC_NHAN, DA_XAC_NHAN, TU_CHOI → DA_HUY, hoàn 100% nếu đã thanh toán) → chi tiết lịch.
@@ -192,7 +190,7 @@ Xem được ở DA_XAC_NHAN, DANG_DEN, DANG_KHAM, HOAN_THANH; còn lại 403 `C
 - **`GET /thong-bao`** (50 mới nhất) → `[{ "id": 9, "noiDung": "Bác sĩ đã xác nhận lịch #15", "lienKet": "/lich-hen/15", "daDoc": false, "thoiGian": "..." }]`
 - **`POST /thong-bao/:id/da-doc`**, **`POST /thong-bao/da-doc-tat-ca`** → 204
 
-`lienKet` là đường dẫn trong frontend, máy chủ chỉ dùng bốn dạng. Frontend **phải có đúng** các route này **[bổ sung]**: `/lich-hen/:id` (dùng chung mọi vai trò), `/lich-hen/:id/chat`, `/quan-tri/tai-khoan`, `/`.
+`lienKet` là đường dẫn trong frontend, máy chủ chỉ dùng bốn dạng. Frontend **phải có đúng** các route này: `/lich-hen/:id` (dùng chung mọi vai trò), `/lich-hen/:id/chat`, `/quan-tri/tai-khoan`, `/`.
 
 ## 8. Socket.IO
 
@@ -202,7 +200,7 @@ Xem được ở DA_XAC_NHAN, DANG_DEN, DANG_KHAM, HOAN_THANH; còn lại 403 `C
 |---|---|---|---|
 | gửi | `vao-phong` | `{ "maLich": 15 }` | `{ "ok": true }` |
 | gửi | `gui-tin` | `{ "maLich": 15, "noiDung": "..." }` (1 đến 1000 ký tự) | `{ "ok": true, "tinNhan": {...} }` |
-| gửi | `roi-phong` **[bổ sung]** | `{ "maLich": 15 }`, gọi khi rời trang chat, nếu không sẽ không nhận được thông báo "Tin nhắn mới" | `{ "ok": true }` |
+| gửi | `roi-phong` | `{ "maLich": 15 }`, gọi khi rời trang chat, nếu không sẽ không nhận được thông báo "Tin nhắn mới" | `{ "ok": true }` |
 | gửi | `da-xem` | `{ "maLich": 15 }` | `{ "ok": true }` |
 | nhận | `tin-moi` | đối tượng tin nhắn như mục 4 | |
 | nhận | `thong-bao` | đối tượng thông báo như mục 7 | |

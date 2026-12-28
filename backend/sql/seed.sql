@@ -50,7 +50,7 @@ SELECT b, current_date + d, g.bd::time, g.kt::time
 FROM generate_series(2, 5) b, generate_series(0, 7) d,
      (VALUES ('08:00', '12:00'), ('14:00', '20:00')) g(bd, kt);
 
--- Lịch hẹn mẫu, giờ cố định trong 07:00–21:00, trừ các lịch phải theo giờ nạp để diễn được ngay:
+-- Lịch hẹn mẫu, giờ cố định trong 07:00–21:00, trừ các lịch phải theo giờ nạp:
 -- 6: vừa đến giờ tư vấn; 8: còn khoảng 3 giờ (hoàn 50%); 9: còn khoảng 50 phút (không hoàn).
 -- Nạp ngoài giờ làm việc thì 8, 9 dời sang chiều mai. Lịch 11 là khám tại nhà đúng hôm nạp.
 INSERT INTO lich_hen (id, loai, ho_so_id, nguoi_dat_id, bac_si_id, dich_vu_id, thoi_gian_bat_dau, thoi_gian_ket_thuc,
